@@ -1,4 +1,3 @@
-import requests
 # project todo list:
 # 0: look at products.json in the browser to learn its shape. # DONE
 # 1: download one page and print the first title and the product count. # DONE
@@ -9,7 +8,24 @@ import requests
 # 6: print the results to the terminal. # DONE
 # 7: save the results as an HTML page with pictures and links. # DONE
 # 8: show the price of the size that's in stock, not just the first variant. # DONE
-# 9: make the image link work even if it has no "?" in it.
+# 9: make the image link work even if it has no "?" in it. # DONE
+
+# Upgrades, People, Upgrades
+# 10: handle products with no images.
+# 11: make titles safe for HTML.
+# 12: add a timeout to the requests and a short pause between pages.
+# 13: store the matched variant's id on the product, like my_price.
+# 14: change the card so it's not one big link (a link can't contain another link).
+# 15: add an "Add to cart" button to each card using the variant id.
+# 16: put the card-building in one function so tops and pants share it.
+# 17: support several sizes (e.g. large for tops, 32 for pants) and show the matched size.
+# 18: show counts in the headings, e.g. "Tops (67)".
+# 19: show when the page was made.
+# 20: sort products by price.
+# 21: open the page in the browser automatically when the script finishes.
+# 22: update the page design to match the derschutze website's look.
+
+import requests
 
 i = 1
 all_products = list()
