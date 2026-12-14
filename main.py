@@ -8,7 +8,7 @@ import requests
 # 5: sort products into tops and bottoms using words in the title. # DONE
 # 6: print the results to the terminal. # DONE
 # 7: save the results as an HTML page with pictures and links. # DONE
-# 8: show the price of the size that's in stock, not just the first variant.
+# 8: show the price of the size that's in stock, not just the first variant. # DONE
 # 9: make the image link work even if it has no "?" in it.
 
 i = 1
@@ -33,6 +33,8 @@ for products in all_products:
         option1 = variant["option1"]
         available = variant["available"]
         if option1 == "large" and available == True:
+            price = variant["price"]
+            products["my_price"] = price
             available_clothes.append(products)
             break
 
@@ -84,12 +86,17 @@ top_cards = str()
 for top in tops:
     link = f"https://derschutze.com/products/{top['handle']}"
     photo = top["images"][0]["src"]
+    if "?" in photo:
+        photo += "&width=500"
+    else:
+        photo += "?width=500"
     title = top["title"]
+    price = top["my_price"]
     top_cards += f"""
     <a class="card" href="{link}">
       <img src="{photo}" loading="lazy" alt="">
       <div class="title">{title}</div>
-      <div class="details">Large</div>
+      <div class="details">{price}€.</div>
     </a>
     """
 html = html.replace("<!-- top cards go here -->", top_cards)
@@ -98,12 +105,17 @@ pants_cards = str()
 for pant in bottom:
     link = f"https://derschutze.com/products/{pant['handle']}"
     photo = pant["images"][0]["src"]
+    if "?" in photo:
+        photo += "&width=500"
+    else:
+        photo += "?width=500"
     title = pant["title"]
+    price = pant["my_price"]
     pants_cards += f"""
     <a class="card" href="{link}">
       <img src="{photo}" loading="lazy" alt="">
       <div class="title">{title}</div>
-      <div class="details">Large</div>
+      <div class="details">{price}€.</div>
     </a>
     """
 html = html.replace("<!-- pants cards go here -->", pants_cards)
