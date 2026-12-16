@@ -15,7 +15,7 @@
 # 11: make titles safe for HTML. # DONE
 # 12: add a timeout to the requests and a short pause between pages. # MAYBE?
 # 16: put the card-building in one function so tops and pants share it. # DONE
-# 17: support several sizes (e.g. large for tops, 32 for pants) and show the matched size.
+# 17: support several sizes (e.g. large for tops, 32 for pants) and show the matched size. # DONE
 # 18: show counts in the headings, e.g. "Tops (67)".
 # 19: show when the page was made.
 # 20: sort products by price.
