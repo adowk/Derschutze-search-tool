@@ -11,12 +11,9 @@
 # 9: make the image link work even if it has no "?" in it. # DONE
 
 # Upgrades, People, Upgrades
-# 10: handle products with no images.
-# 11: make titles safe for HTML.
-# 12: add a timeout to the requests and a short pause between pages.
-# 13: store the matched variant's id on the product, like my_price.
-# 14: change the card so it's not one big link (a link can't contain another link).
-# 15: add an "Add to cart" button to each card using the variant id.
+# 10: handle products with no images. # DONE
+# 11: make titles safe for HTML. # DONE
+# 12: add a timeout to the requests and a short pause between pages. # MAYBE?
 # 16: put the card-building in one function so tops and pants share it.
 # 17: support several sizes (e.g. large for tops, 32 for pants) and show the matched size.
 # 18: show counts in the headings, e.g. "Tops (67)".
@@ -26,6 +23,7 @@
 # 22: update the page design to match the derschutze website's look.
 
 import requests
+from html import escape
 
 i = 1
 all_products = list()
@@ -100,41 +98,66 @@ html = """
 
 top_cards = str()
 for top in tops:
-    link = f"https://derschutze.com/products/{top['handle']}"
-    photo = top["images"][0]["src"]
-    if "?" in photo:
-        photo += "&width=500"
-    else:
-        photo += "?width=500"
-    title = top["title"]
-    price = top["my_price"]
-    top_cards += f"""
-    <a class="card" href="{link}">
-      <img src="{photo}" loading="lazy" alt="">
-      <div class="title">{title}</div>
-      <div class="details">{price}€.</div>
-    </a>
-    """
+    try:
+        link = f"https://derschutze.com/products/{top['handle']}"
+        photo = top["images"][0]["src"]
+        if "?" in photo:
+            photo += "&width=500"
+        else:
+            photo += "?width=500"
+        title = escape(top["title"])
+        price = top["my_price"]
+        top_cards += f"""
+        <a class="card" href="{link}">
+          <img src="{photo}" loading="lazy" alt="">
+          <div class="title">{title}</div>
+          <div class="details">{price}€.</div>
+        </a>
+        """
+    except IndexError:
+        title = escape(top["title"])
+        price = top["my_price"]
+        top_cards += f"""
+        <a class="card" href="{link}">
+          <div class="no-image"></div>
+          <div class="title">{title}</div>
+          <div class="details">{price}€.</div>
+        </a>
+        """
 html = html.replace("<!-- top cards go here -->", top_cards)
 
 pants_cards = str()
 for pant in bottom:
-    link = f"https://derschutze.com/products/{pant['handle']}"
-    photo = pant["images"][0]["src"]
-    if "?" in photo:
-        photo += "&width=500"
-    else:
-        photo += "?width=500"
-    title = pant["title"]
-    price = pant["my_price"]
-    pants_cards += f"""
-    <a class="card" href="{link}">
-      <img src="{photo}" loading="lazy" alt="">
-      <div class="title">{title}</div>
-      <div class="details">{price}€.</div>
-    </a>
-    """
+    try:
+        link = f"https://derschutze.com/products/{pant['handle']}"
+        photo = pant["images"][0]["src"]
+        if "?" in photo:
+            photo += "&width=500"
+        else:
+            photo += "?width=500"
+        title = escape(pant["title"])
+        price = pant["my_price"]
+        pants_cards += f"""
+        <a class="card" href="{link}">
+          <img src="{photo}" loading="lazy" alt="">
+          <div class="title">{title}</div>
+          <div class="details">{price}€.</div>
+        </a>
+        """
+    except IndexError:
+        title = escape(pant["title"])
+        price = pant["my_price"]
+        pants_cards += f"""
+        <a class="card" href="{link}">
+          <div class="no-image"></div>
+          <div class="title">{title}</div>
+          <div class="details">{price}€.</div>
+        </a>
+        """
+
 html = html.replace("<!-- pants cards go here -->", pants_cards)
+
+
 
 with open('derschutze.html', 'w', encoding="utf-8") as f:
     f.write(html)
