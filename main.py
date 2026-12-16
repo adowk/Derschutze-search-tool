@@ -25,6 +25,10 @@
 import requests
 from html import escape
 
+TOP_SIZES = ["xlarge", "xxlarge"]
+PANT_SIZES = ["large"]
+
+
 def get_products():
     i = 1 
     all_products = list()
@@ -42,16 +46,14 @@ def get_products():
         i += 1
     return all_products
 
-def get_available(all_products):
+def get_available(products, sizes):
     available_clothes = list()
-    for product in all_products:
-        variants = product["variants"]
-        for variant in variants:
-            option1 = variant["option1"]
-            available = variant["available"]
-            if option1 == "large" and available:
-                price = variant["price"]
-                product["my_price"] = price
+    for product in products:
+        for variant in product["variants"]:
+            size = variant["option1"]
+            if size in sizes and variant["available"]:
+                product["my_price"] = variant["price"]
+                product["my_size"] = size
                 available_clothes.append(product)
                 break
     return available_clothes
@@ -104,7 +106,7 @@ def build_card(product):
     link = f"https://derschutze.com/products/{product['handle']}"
     title = escape(product["title"])
     price = product["my_price"]
-
+    size = product["my_size"]
     if product["images"]:
         photo = product["images"][0]["src"]
         if "?" in photo:
@@ -119,7 +121,7 @@ def build_card(product):
         <a class="card" href="{link}">
           {picture}
           <div class="title">{title}</div>
-          <div class="details">{price}€.</div>
+          <div class="details">Size: {size} · price: {price}€.</div>
         </a>
         """
 
@@ -138,9 +140,10 @@ def build_page(tops, pants):
 
 if __name__ == "__main__":
     all_products = get_products()
-    available_clothes = get_available(all_products)
-    tops, bottom = split_by_type(available_clothes)
-    page = build_page(tops, bottom)
+    tops, pants = split_by_type(all_products)
+    available_tops = get_available(tops, TOP_SIZES)
+    available_pants = get_available(pants, PANT_SIZES)
+    page = build_page(available_tops, available_pants)
     
     with open('derschutze.html', 'w', encoding="utf-8") as f:
         f.write(page)
