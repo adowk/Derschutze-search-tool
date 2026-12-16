@@ -14,7 +14,7 @@
 # 10: handle products with no images. # DONE
 # 11: make titles safe for HTML. # DONE
 # 12: add a timeout to the requests and a short pause between pages. # MAYBE?
-# 16: put the card-building in one function so tops and pants share it.
+# 16: put the card-building in one function so tops and pants share it. # DONE
 # 17: support several sizes (e.g. large for tops, 32 for pants) and show the matched size.
 # 18: show counts in the headings, e.g. "Tops (67)".
 # 19: show when the page was made.
@@ -25,44 +25,48 @@
 import requests
 from html import escape
 
-i = 1
-all_products = list()
-while True:
-    response = requests.get(
-        "https://derschutze.com/products.json",
-        params={"limit": 250, "page": i},
-    )
-    response.raise_for_status()
-    data = response.json()
-    products = data["products"]
-    if not products:
-        break
-    all_products += products
-    i += 1
-
-available_clothes = list()
-for products in all_products:
-    variants = products["variants"]
-    for variant in variants:
-        option1 = variant["option1"]
-        available = variant["available"]
-        if option1 == "large" and available == True:
-            price = variant["price"]
-            products["my_price"] = price
-            available_clothes.append(products)
+def get_products():
+    i = 1 
+    all_products = list()
+    while True:
+        response = requests.get(
+            "https://derschutze.com/products.json",
+            params={"limit": 250, "page": i},
+        )
+        response.raise_for_status()
+        data = response.json()
+        products = data["products"]
+        if not products:
             break
+        all_products += products
+        i += 1
+    return all_products
 
-tops = list()
-bottom = list()
-for clothes in available_clothes:
-    tags = clothes["tags"]
-    if "TOPS" in tags:
-        tops.append(clothes)
-    elif "PANTS" in tags:
-        bottom.append(clothes)
+def get_available(all_products):
+    available_clothes = list()
+    for product in all_products:
+        variants = product["variants"]
+        for variant in variants:
+            option1 = variant["option1"]
+            available = variant["available"]
+            if option1 == "large" and available:
+                price = variant["price"]
+                product["my_price"] = price
+                available_clothes.append(product)
+                break
+    return available_clothes
 
+def split_by_type(products):
+    tops = list()
+    bottom = list()
+    for clothes in products:
+        tags = clothes["tags"]
+        if "TOPS" in tags:
+            tops.append(clothes)
+        elif "PANTS" in tags:
+            bottom.append(clothes)
+    return tops, bottom
 
-print(f"Tops: {len(tops)}, pants: {len(bottom)}")
 
 html = """
 <!DOCTYPE html>
@@ -96,68 +100,47 @@ html = """
 </html>
 """
 
-top_cards = str()
-for top in tops:
-    try:
-        link = f"https://derschutze.com/products/{top['handle']}"
-        photo = top["images"][0]["src"]
+def build_card(product):
+    link = f"https://derschutze.com/products/{product['handle']}"
+    title = escape(product["title"])
+    price = product["my_price"]
+
+    if product["images"]:
+        photo = product["images"][0]["src"]
         if "?" in photo:
             photo += "&width=500"
         else:
             photo += "?width=500"
-        title = escape(top["title"])
-        price = top["my_price"]
-        top_cards += f"""
-        <a class="card" href="{link}">
-          <img src="{photo}" loading="lazy" alt="">
-          <div class="title">{title}</div>
-          <div class="details">{price}€.</div>
-        </a>
-        """
-    except IndexError:
-        title = escape(top["title"])
-        price = top["my_price"]
-        top_cards += f"""
-        <a class="card" href="{link}">
-          <div class="no-image"></div>
-          <div class="title">{title}</div>
-          <div class="details">{price}€.</div>
-        </a>
-        """
-html = html.replace("<!-- top cards go here -->", top_cards)
+        picture = f'<img src="{photo}" loading="lazy" alt="">'
+    else:
+        picture = '<div class="no-image"></div>'
 
-pants_cards = str()
-for pant in bottom:
-    try:
-        link = f"https://derschutze.com/products/{pant['handle']}"
-        photo = pant["images"][0]["src"]
-        if "?" in photo:
-            photo += "&width=500"
-        else:
-            photo += "?width=500"
-        title = escape(pant["title"])
-        price = pant["my_price"]
-        pants_cards += f"""
+    return f"""
         <a class="card" href="{link}">
-          <img src="{photo}" loading="lazy" alt="">
-          <div class="title">{title}</div>
-          <div class="details">{price}€.</div>
-        </a>
-        """
-    except IndexError:
-        title = escape(pant["title"])
-        price = pant["my_price"]
-        pants_cards += f"""
-        <a class="card" href="{link}">
-          <div class="no-image"></div>
+          {picture}
           <div class="title">{title}</div>
           <div class="details">{price}€.</div>
         </a>
         """
 
-html = html.replace("<!-- pants cards go here -->", pants_cards)
+def build_page(tops, pants):
+    top_cards = str()
+    for top in tops:
+        top_cards += build_card(top)
 
+    pants_cards = str()
+    for pant in pants:
+        pants_cards += build_card(pant)
 
+    page = html.replace("<!-- top cards go here -->", top_cards)
+    page = page.replace("<!-- pants cards go here -->", pants_cards)
+    return page
 
-with open('derschutze.html', 'w', encoding="utf-8") as f:
-    f.write(html)
+if __name__ == "__main__":
+    all_products = get_products()
+    available_clothes = get_available(all_products)
+    tops, bottom = split_by_type(available_clothes)
+    page = build_page(tops, bottom)
+    
+    with open('derschutze.html', 'w', encoding="utf-8") as f:
+        f.write(page)
