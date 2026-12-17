@@ -1,0 +1,1190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>derschutze in my sizes</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #ffffff;
+      --muted: #8c8c8c;
+      --red: #e3001b;
+      --photo-bg: #ffffff;
+      --font: "Courier New", Courier, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
+           font-weight: bold; font-size: 16px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* the page fills the window; only the product area scrolls */
+    .page { display: flex; gap: 16px; height: 100vh; min-height: 560px; max-width: 1069px;
+            margin: 0 auto; padding: 78px 16px 0; }
+    aside { flex: 0 0 192px; min-width: 0; }
+    main { flex: 0 1 705px; min-width: 0; display: flex; flex-direction: column; }
+    .products { flex: 1; min-height: 0; overflow-y: auto; }
+
+    /* red scrolling bar */
+    .marquee { overflow: hidden; white-space: nowrap; background: var(--red);
+               font-size: 13px; line-height: 16px; }
+    .marquee span { display: inline-block; animation: scroll 12s linear infinite; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* white-bordered boxes */
+    .box { border: 2px solid var(--text); padding: 8px; margin-top: 10px; }
+    .box + .box { margin-top: 18px; }
+    h1 { margin: 0; font-size: 24px; line-height: 1.15; }
+    .box-head { border-bottom: 2px solid var(--text); padding-bottom: 6px; margin-bottom: 8px;
+                font-size: 18px; text-transform: uppercase; }
+    .box p { margin: 0 0 6px; }
+    .label { color: var(--muted); }
+    .buttons { display: flex; gap: 12px; margin-top: 10px; }
+    .buttons a { flex: 1; border: 1px solid var(--text); padding: 2px 0; text-align: center; }
+    .buttons a:hover { background: var(--text); color: var(--bg); }
+
+    /* category row and grey section labels */
+    .tabs { flex: none; display: flex; gap: 10px; line-height: 22px; text-transform: uppercase; }
+    .tabs a:hover, .links a:hover { text-decoration: underline; }
+    h2 { margin: 0; font-size: 14px; line-height: 22px; color: var(--muted); }
+    .grid + h2 { margin-top: 26px; }
+
+    /* photo grid */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .card { position: relative; display: block; }
+
+    /* each tile is a sideways strip of all the product's photos, sideways only */
+    .photo { display: flex; aspect-ratio: 1 / 1; overflow-x: auto; overflow-y: hidden;
+             scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+             background: var(--photo-bg); }
+    .photo img { flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+                 scroll-snap-align: start; }
+    /* the thin black line at the bottom of each tile, and no up/down bar */
+    .photo::-webkit-scrollbar { height: 2px; width: 0; }
+    .photo::-webkit-scrollbar-track { background: transparent; }
+    .photo::-webkit-scrollbar-thumb { background: #000000; }
+
+    /* name + price on hover; pointer-events: none lets you still swipe the photos */
+    .info { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 10px; text-align: center; line-height: 1.5;
+            background: rgba(255, 255, 255, 0.85); color: #000000; opacity: 0;
+            transition: opacity 0.2s; pointer-events: none; }
+    .card:hover .info { opacity: 1; }
+    .info .size { color: #666666; font-size: 14px; }
+
+    /* footer under the grid */
+    footer { flex: none; padding: 15px 0 7px; }
+    .links { display: flex; justify-content: flex-end; gap: 16px; font-size: 14px; line-height: 22px; }
+    .note { margin: 84px 0 0; font-size: 12px; line-height: 14px; font-weight: normal; color: var(--muted); }
+
+    /* phones: column goes on top, the whole page scrolls, 2 photos per row */
+    @media (max-width: 760px) {
+      .page { flex-direction: column; height: auto; min-height: 0; padding-top: 16px; }
+      aside, main { flex: none; }
+      .products { overflow: visible; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .note { margin-top: 32px; }
+    }
+    /* no hover on touch screens: show the text under the photo instead */
+    @media (hover: none) {
+      .info { position: static; opacity: 1; background: none; color: var(--text);
+              padding: 6px 2px 12px; font-size: 14px; }
+      .info .size { color: var(--muted); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside>
+      <div class="marquee"><span>only in stock · only my sizes · only in stock · only my sizes · </span></div>
+      <div class="box"><h1>derschutze in my sizes</h1></div>
+      <div class="box">
+        <div class="box-head">My sizes</div>
+        <p><span class="label">tops</span><br>xlarge, xxlarge</p>
+        <p><span class="label">pants</span><br>large</p>
+        <div class="buttons">
+          <a href="https://derschutze.com/collections/new">shop</a>
+          <a href="https://derschutze.com/cart">cart</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <nav class="tabs">
+        <a href="#tops">Tops</a>
+        <a href="#pants">Pants</a>
+      </nav>
+
+      <div class="products">
+        <h2 id="tops">tops:</h2>
+        <div class="grid">
+          
+        <a class="card" href="https://derschutze.com/products/lotus-knit-creme">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-5-2_4a50db39-251e-403a-b82f-40b5f3683e0f.webp?v=1796899937&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-5-1_2b7d5ec9-8d98-4363-aee4-5baaa978cf70.webp?v=1796899936&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-5-3.webp?v=1796810167&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-5-6.webp?v=1796810168&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-5-5.webp?v=1796810168&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-5-4.webp?v=1796810168&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/4.webp?v=1796827096&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/10.webp?v=1796826101&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus&quot; Knit creme</div>
+            <div>€124,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/kyoto-knit-anthracite">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-4-2_81c55cf5-c8b5-46e6-a07d-37288b2e58e8.webp?v=1796899909&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-4-1-1_60dd4c9a-9b05-4469-a16e-3f4f9499a268.webp?v=1796899909&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-4-3.webp?v=1796810141&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-4-4.webp?v=1796810141&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-4-5.webp?v=1796810141&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/14.webp?v=1796828235&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/8.webp?v=1796826077&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;kyoto&quot; Knit anthracite</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/after-us-knit-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-6-2_50ef1939-6941-4733-9ece-ae4cceb131f3.webp?v=1796899884&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-6-1_232494d1-1019-4716-8cd5-1ce49758df69.webp?v=1796899884&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-6-3.webp?v=1796810103&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-6-4.webp?v=1796810103&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-6-5.webp?v=1796810103&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/1.webp?v=1796827133&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/6.webp?v=1796826049&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;after us&quot; Knit brown</div>
+            <div>€118,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/kyoto-knit-black-01">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-7-2-1_5614cf0d-3165-4f37-a8f2-8b4077877a06.webp?v=1796899853&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-7-1-1_0a7cc057-8eb0-41d4-a70a-40f3bae9b385.webp?v=1796899853&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-7-4.webp?v=1796810069&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-7-3.webp?v=1796810069&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-28-7-5.webp?v=1796810069&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/5.webp?v=1796827168&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/7.webp?v=1796826013&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/9.webp?v=1796826013&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;kyoto&quot; Knit black 01</div>
+            <div>€114,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/wanted-zip-up-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group4_b1bf4459-7472-414d-b16b-6b4d2e4293ad.webp?v=1795071720&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group3_c73298b9-223b-45eb-842d-a26aebdeee7e.webp?v=1795071720&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group2_23af3bd9-43fa-47a5-9656-b17d2366c050.webp?v=1795071720&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group1_1001539a-fe24-4a75-9dba-439565ad92ab.webp?v=1795071721&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/chainzipup.webp?v=1794998547&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/zipupdenim.webp?v=1794998547&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;wanted&quot; Zip Up black</div>
+            <div>€124,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/gallery-v2-zip-up-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-15-1.webp?v=1794412695&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-15-2.webp?v=1794412695&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-15-3.webp?v=1794492308&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-15-4.webp?v=1794492308&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-15-5.webp?v=1794492307&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1521_BobRoss_Bloom.webp?v=1794406049&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1570_BobRoss_Bloom.webp?v=1794406050&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;gallery v2&quot; Zip Up off white</div>
+            <div>€128,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/gallery-v2-zip-up-grey-melange">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-14-1.webp?v=1794412730&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-14-2.webp?v=1794412730&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-14-3.webp?v=1794492348&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-14-4.webp?v=1794492348&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2119_BobRoss_Bloom.webp?v=1794406091&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2149_BobRoss_Bloom.webp?v=1794406091&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2073_BobRoss_Bloom.webp?v=1794406091&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;gallery v2&quot; Zip Up grey melange</div>
+            <div>€134,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/gallery-v2-jacket-beige">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-11-1_68ece4c6-75cf-40b4-a9cc-f5c30fc28a69.webp?v=1794573394&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-11-2.webp?v=1794412772&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-11-4_67059da9-e170-4ca0-be1b-692d84a90f9c.webp?v=1794494665&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-11-3.webp?v=1794492437&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1157_BobRoss_Bloom.webp?v=1794406209&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1066_BobRoss_Bloom.webp?v=1794406209&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;gallery v2&quot; Jacket beige</div>
+            <div>€224,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/gallery-v2-layered-shirt-plaid-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-11-2.webp?v=1794413674&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-11-1.webp?v=1794413674&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-11-3.webp?v=1794413674&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-11-5.webp?v=1794413675&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-11-6.webp?v=1794413674&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-11-7.webp?v=1794413673&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-11-8.webp?v=1794413674&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1686_BobRoss_Bloom.webp?v=1794406359&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1729_BobRoss_Bloom.webp?v=1794406358&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;gallery v2&quot; layered Shirt plaid brown</div>
+            <div>€114,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/gallery-v2-knit-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-25-3-2-1_69f3c995-376c-466b-bec0-28e3ca1d5403.webp?v=1794469349&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-25-3-1-1_711c2fb4-08f5-4d44-b74f-22abb4b78eeb.webp?v=1794469349&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-25-3-3.webp?v=1794469349&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-25-3-4.webp?v=1794469350&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2232_BobRoss_Bloom.webp?v=1794406415&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2213_BobRoss_Bloom.webp?v=1794406415&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;gallery v2&quot; Knit black</div>
+            <div>€124,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/gallery-v2-t-shirt-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-7-1-1.webp?v=1794413295&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-7-2-1.webp?v=1794413295&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-7-3.webp?v=1794493020&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-07-7-4.webp?v=1794493021&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_259_BobRoss_Bloom.webp?v=1794407140&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_324_BobRoss_Bloom.webp?v=1794407140&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;gallery v2&quot; T Shirt off white</div>
+            <div>€54,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-zip-up-grey-melange">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-10-1.webp?v=1793351929&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-10-2.webp?v=1793351928&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-10-3.webp?v=1793351929&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-10-4.webp?v=1793351929&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-10-5.webp?v=1793351929&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/new6.webp?v=1793343341&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0127copy3_719838d2-4659-4cc1-a490-31f799f5feab.webp?v=1793188931&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1075_af0ac93e-482c-4ffc-86d1-7ca5b02872c1.webp?v=1793188931&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Zip Up grey melange</div>
+            <div>€128,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-zip-up-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-6-1.webp?v=1793352647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-6-2.webp?v=1793352647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-6-3.webp?v=1793352647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-6-4.webp?v=1793352648&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2073.webp?v=1793188319&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2129.webp?v=1793188319&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/new1.webp?v=1793343259&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Zip Up black</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-zip-up-navy">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-7-1.webp?v=1793352695&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-7-2.webp?v=1793352695&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-7-3.webp?v=1793352695&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-7-4.webp?v=1793352696&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-7-5.webp?v=1793352695&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1660.webp?v=1793188251&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1653.webp?v=1793188251&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1758.webp?v=1793188251&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1822.webp?v=1793188251&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Zip Up navy</div>
+            <div>€128,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-zip-up-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group2_539c9bd9-487c-458f-a1c6-c2ac36213ff8.webp?v=1793352744&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group1_c97c1ba7-8ffd-481c-9cde-0fb5ae595e5e.webp?v=1793352743&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group7_2696beab-ef64-494e-950c-f63518517cab.webp?v=1793353120&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group6_1c3438a9-34cf-4f03-9535-680fae4baa11.webp?v=1793353121&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group5_f0056e22-c088-4b97-9705-1a40c057d543.webp?v=1793353120&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/new3.webp?v=1793343045&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0919.webp?v=1793188192&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0975.webp?v=1793188192&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0801.webp?v=1793188192&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Zip Up off white</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/after-us-knitted-jersey-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-29-4-2.webp?v=1791621845&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-29-4-1_94539c96-dcc0-4bc4-922b-bd1aa4d3adb3.webp?v=1791820739&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-29-4-3.webp?v=1791621845&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-29-4-6.webp?v=1791621845&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-29-4-5.webp?v=1791621845&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-09-29-4-4.webp?v=1791621845&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2351.webp?v=1791364618&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2488.webp?v=1791364618&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2380.webp?v=1791364618&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2290.webp?v=1791364618&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;after us&quot; knitted Jersey black</div>
+            <div>€98,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/after-us-black-leather-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-06-1-1-1.webp?v=1791622672&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-06-1-2.webp?v=1791622672&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-06-1-3.webp?v=1791622673&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-06-1-4.webp?v=1791622673&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-06-1-5.webp?v=1791622672&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1828.webp?v=1791364760&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1869.webp?v=1791364760&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1837.webp?v=1791364760&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2254.webp?v=1791364760&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;after us&quot; leather Jersey black</div>
+            <div>€98,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/world-cup-argentina-denim-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-13-1.webp?v=1783179176&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-13-2.webp?v=1783179176&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0004_2026-07-01-13-3.jpg?v=1783436350&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0002_2026-07-01-13-5.webp?v=1783353337&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0003_2026-07-01-13-4.webp?v=1783353341&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63922_776f9612-655a-4eb4-9d96-bb95fb701cc3.webp?v=1783336782&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63924_56dd2eb4-bf1b-4c91-ac37-755164911203.webp?v=1783336782&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;world cup&quot; Argentina denim Jersey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/world-cup-england-denim-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-14-1.webp?v=1783179252&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-14-2.webp?v=1783179252&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0001_2026-07-01-14-3.webp?v=1783353391&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0000_2026-07-01-14-4.webp?v=1783353388&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63965_2e75337d-54f1-4da2-9284-95634ad1e9cb.webp?v=1783336814&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63972_0f40c4ed-dc26-4460-9bb5-6c76f7794b3e.webp?v=1783336814&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;world cup&quot; England denim Jersey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/world-cup-france-denim-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-1-1-2.webp?v=1783179300&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-2.webp?v=1783179300&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0018_2026-07-01-8-4.webp?v=1783353477&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0019_Layer0.webp?v=1783353482&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63946_31108491-a265-4361-921e-7049549797f2.webp?v=1783336839&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63950_0389a912-d927-4d26-9677-d82e26b15f40.webp?v=1783336839&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;world cup&quot; France denim Jersey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/world-cup-japan-denim-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-10-1.webp?v=1783179388&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-10-2.webp?v=1783179388&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0013_2026-07-01-10-3.webp?v=1783353445&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0011_2026-07-01-10-5.webp?v=1783353431&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0012_2026-07-01-10-4.webp?v=1783353441&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63911_104124b0-9560-4ac1-a047-9a13a03fc414.webp?v=1783336861&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63915_ca087f74-c66b-41fe-948d-7bb209b9bde5.webp?v=1783336861&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;world cup&quot; Japan denim Jersey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/world-cup-brazil-denim-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-12-1-1_copy.webp?v=1783329021&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-12-2.webp?v=1783179458&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-12-3copy.webp?v=1783353511&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-12-4copy.webp?v=1783353514&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw64001_564f2b45-3a7b-47f5-8c70-f33d96f3565b.webp?v=1783336897&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw64006_9101ee14-4129-4d74-9f6b-b85f86b230a3.webp?v=1783336898&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;world cup&quot; Brazil denim Jersey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/world-cup-spain-denim-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-9-1_800fa894-d382-4937-8bb6-d2063d3937b8.webp?v=1783336715&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-9-2_f3dacef1-e18f-47cb-a1d8-e255e3e42e95.webp?v=1783336715&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0017_2026-07-01-9-3.webp?v=1783353832&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0015_2026-07-01-9-5.webp?v=1783353832&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0016_2026-07-01-9-4.webp?v=1783353834&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0014_2026-07-01-9-6.webp?v=1783353832&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63986_cb11f688-824e-4274-a74a-4b4c49874b42.webp?v=1783336741&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63987copy_a7c1c370-53e0-41eb-a50b-0bceba9c6a4e.webp?v=1783336741&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;world cup&quot; Spain denim Jersey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/world-cup-turkiye-denim-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-11-1copy.webp?v=1783695843&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-11-2.webp?v=1783179632&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0010_2026-07-01-11-3copy.webp?v=1783695825&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0008_2026-07-01-11-5.webp?v=1783353871&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-07-01-8-3_0009_2026-07-01-11-4copy.webp?v=1783695800&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63981copy.webp?v=1783695859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Fifa_30.06.26_Raw63983_0e09f03f-b5e6-4d80-b343-309246a38521.webp?v=1783336925&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;world cup&quot; Türkiye denim Jersey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-v2-waffle-longsleeve-chalk">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-9-2.jpg?v=1776083859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-9-1.jpg?v=1776083859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-9-3.jpg?v=1776083859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-9-6.jpg?v=1776083859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-9-4.jpg?v=1776083859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-9-5.jpg?v=1776083859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0074.png?v=1776148709&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0076.png?v=1776148708&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0078.png?v=1776148808&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0080.png?v=1776148808&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/thangka_model_10.gif?v=1776526365&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus v2&quot; waffle Longsleeve chalk</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-v2-waffle-longsleeve-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-10-2.jpg?v=1776083802&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-10-1.jpg?v=1776083802&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-10-3.jpg?v=1776083781&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-10-4.jpg?v=1776083781&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-10-5.jpg?v=1776083781&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-10-6.jpg?v=1776083782&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0041.png?v=1776148651&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0043.png?v=1776148650&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0045.png?v=1776148651&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0047.png?v=1776148650&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/thangka_model_6.gif?v=1776526028&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus v2&quot; waffle Longsleeve off white</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-v2-layered-longsleeve-grey-melange">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-8-2.jpg?v=1776082936&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-8-1.jpg?v=1776082936&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-8-3.jpg?v=1776082936&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-8-4.jpg?v=1776082936&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-8-6.jpg?v=1776082936&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-30-8-5.jpg?v=1776082936&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0197.png?v=1776148455&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0199.png?v=1776148454&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0201_50982ca3-c491-4d1e-a1ea-b8aa9c9349f4.png?v=1776498198&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/thangka_model_23.gif?v=1776527419&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus v2&quot; layered Longsleeve grey melange</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-plaid-shirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-11-999_5_copy.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-11-999_2_copy.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-10_3.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-10_5.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-10_6.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-10_11.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-10_8.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-10_10.jpg?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0129.png?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0131.png?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0133.png?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0135.png?v=1773389276&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/17.gif?v=1773395970&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; plaid Shirt</div>
+            <div>€96,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-zip-up-grey-melange">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-6_2.jpg?v=1773909117&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-6_1.jpg?v=1773294204&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-6_5.jpg?v=1773294204&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-6_4.jpg?v=1773294204&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-6_8.jpg?v=1773294165&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0121.png?v=1773323852&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0123.png?v=1773323852&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0125.png?v=1773323853&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0127.png?v=1773323852&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/16.gif?v=1773395971&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Zip Up grey melange</div>
+            <div>€128,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-zip-up-anthracite">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-7_1.jpg?v=1773294001&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-7_2.jpg?v=1773294001&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-7_4.jpg?v=1773294001&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-7_5.jpg?v=1773294001&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-7_6.jpg?v=1773294001&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-7_13.jpg?v=1773294036&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-7_12.jpg?v=1773294036&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0283_copy.jpg?v=1773323805&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0066.png?v=1773323804&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0068.png?v=1773323805&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0070.png?v=1773323804&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/9_1f9a632e-564b-41d3-a11e-cad2b2ae5958.gif?v=1773395970&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Zip Up anthracite</div>
+            <div>€144,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-hoodie-black-02">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-4_1copy.jpg?v=1773293788&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-4_2.jpg?v=1773293788&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-4_7copy.jpg?v=1773293814&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-4_3copy.jpg?v=1773293814&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-4_4copy.jpg?v=1773293814&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-4_5copy.jpg?v=1773293814&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-4_6copy.jpg?v=1773293814&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0009.jpg?v=1773323681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0011.jpg?v=1773323681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0013.jpg?v=1773323681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0015.jpg?v=1773323683&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/3_d5fa64c4-2fc2-43fe-89a7-4330e2088393.gif?v=1773395969&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Hoodie black 02</div>
+            <div>€104,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-waffle-longsleeve-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-8_2_d26bf81c-f39b-45c2-99de-300c3b521b52.jpg?v=1773659647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-8_1_bd1dd64f-8669-4d59-a860-d64a060c3302.jpg?v=1773659647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-8_4.jpg?v=1773659647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-8_5.jpg?v=1773659647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-8_6.jpg?v=1773659647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-8_3_343f6d8e-b466-41ef-8560-88888b2b2f50.jpg?v=1773723581&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0025.png?v=1773723581&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0027.png?v=1773723581&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0029.png?v=1773659647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0031.png?v=1773659647&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/4_37320da3-907c-405b-8aec-28118109dd2b.gif?v=1773659647&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; waffle Longsleeve black</div>
+            <div>€78,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-longsleeve-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-10_1.jpg?v=1773293402&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-10_2.jpg?v=1773293402&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-10_10.jpg?v=1773293402&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-10_9.jpg?v=1773293402&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-10_4.jpg?v=1773293403&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-10_3.jpg?v=1773293402&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0097.png?v=1773322788&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0099.png?v=1773322788&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0101.png?v=1773322788&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0103.png?v=1773322788&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/13.gif?v=1773395970&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Longsleeve off white</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-shirt-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-14_2-2_889799bd-a86c-42e5-8fe8-40e13164d5a4.jpg?v=1773230807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-14_1_fc2a9428-0b5b-4ebb-b0a1-3dc77a654535.jpg?v=1773230807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-14_3.jpg?v=1773230807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-14_4.jpg?v=1773230807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-14_5.jpg?v=1773230807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-14_7.jpg?v=1773230807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-14_6.jpg?v=1773230807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0057.png?v=1773323896&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0059.png?v=1773323896&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0061.png?v=1773323897&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0063.png?v=1773323897&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/8_fc17c3ab-71e4-4210-af32-2caa447d4604.gif?v=1773395969&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Shirt off white</div>
+            <div>€84,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-zip-up-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_2.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_1.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_3.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_5.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_6.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_7.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_8.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-5_9.jpg?v=1773149411&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0080.png?v=1773323747&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0082.png?v=1773323748&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0084.png?v=1773323748&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0086.png?v=1773323748&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/11_34601ab7-8237-42ce-aacd-ee47fc98f8ec.gif?v=1773395969&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Zip Up black</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-hoodie-black-01">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-3_1.jpg?v=1773149144&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-3_2.jpg?v=1773149142&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-3_3.jpg?v=1773149142&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-3_4.jpg?v=1773149142&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-3_5.jpg?v=1773149142&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0041.png?v=1773323627&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0043.png?v=1773323627&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0045.png?v=1773323627&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0047.png?v=1773323627&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/6_426df6cd-2cae-47f7-9113-b411ed1be5cf.gif?v=1773395970&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Hoodie black 01</div>
+            <div>€94,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-waffle-longsleeve-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-11_2.jpg?v=1773148988&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-11_1.jpg?v=1773148988&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-11_3.jpg?v=1773148988&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-11_10.jpg?v=1773148988&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-11_6.jpg?v=1773148988&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-11_9.jpg?v=1773148988&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0105.png?v=1773323500&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0107.png?v=1773323516&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0109.png?v=1773323516&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0106.png?v=1773323516&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/14.gif?v=1773395970&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; waffle Longsleeve off white</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-layered-longsleeve">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-12_1_8f636c47-16e5-4fe4-ba8f-8226fea557ed.jpg?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-12_2_0843aa42-91d1-43d4-b29f-91cea40fa6b6.jpg?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-12_3.jpg?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-12_4.jpg?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-12_9.jpg?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-12_10.jpg?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0049.png?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0051.png?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0053.png?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0055.png?v=1773398396&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/7_4d0fa749-d4b1-4499-a51f-01ce9fe10f81.gif?v=1773398396&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; layered Longsleeve</div>
+            <div>€78,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-longsleeve-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-9_1.jpg?v=1773148379&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-9_2.jpg?v=1773148379&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-9_3.jpg?v=1773148379&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-9_9.jpg?v=1773322713&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-02-24-9_8.jpg?v=1773322713&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0072.png?v=1773322713&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0074.png?v=1773322713&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0076.png?v=1773322713&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0078.png?v=1773322713&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/10_58809732-b6e4-4541-820f-d74ef7e280ac.gif?v=1773659760&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; Longsleeve black</div>
+            <div>€72,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/hellboy-t-shirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-11_2.jpg?v=1773148122&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-11_1.jpg?v=1773148122&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-11_7.jpg?v=1773148122&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-11_4.jpg?v=1773148122&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-03-04-11_6.jpg?v=1773148122&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0113.png?v=1773322854&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0115.png?v=1773323363&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0117.png?v=1773323363&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_E-Com_0119.png?v=1773323363&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/15.gif?v=1773641511&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;hellboy&quot; T Shirt</div>
+            <div>€68,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v3-zip-up-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-10-1.jpg?v=1769429031&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-10-2.jpg?v=1769429031&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-10-3.jpg?v=1769429031&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-10-4.jpg?v=1769429032&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-10-5.jpg?v=1769429032&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-10-9.jpg?v=1769429121&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-10-8.jpg?v=1769429121&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445400020.jpg?v=1769429121&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445550056.jpg?v=1769429121&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445480024.jpg?v=1769429121&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445440058.jpg?v=1769429121&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2_05e8ca5a-2000-4b8b-af89-7ae614564c80.gif?v=1769429233&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v3&quot; Zip Up off white</div>
+            <div>€124,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v2-polo-sweatshirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-20-1.jpg?v=1762341019&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-20-2.jpg?v=1762341018&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-20-3.jpg?v=1762341019&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-20-41.jpg?v=1763370147&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36934086.jpg?v=1763370147&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-37004087.jpg?v=1763370147&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-37094090.jpg?v=1763370147&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-37144092.jpg?v=1763370147&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/8.gif?v=1763370147&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v2&quot; Polo Sweatshirt</div>
+            <div>€104,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v2-knitted-jersey-blue">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-31-4_1.jpg?v=1762342468&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-31-4_2.jpg?v=1762342468&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-31-4_3.jpg?v=1762342468&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-31-4_4.jpg?v=1762342468&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36434078.jpg?v=1762781612&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36484080.jpg?v=1763389859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36514082.jpg?v=1763389859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36574084.jpg?v=1763389859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/7.gif?v=1762781612&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v2&quot; knitted Jersey blue</div>
+            <div>€82,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v2-knitted-jersey-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-23-1-1.jpg?v=1762342374&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-23-1-2.jpg?v=1762342373&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-23-1-4.jpg?v=1762342387&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-23-1-3.jpg?v=1762342387&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36434078_1b71d392-e66e-4389-9bf4-7c4ded508091.jpg?v=1763371081&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36484080_16399183-bf66-4cef-a89b-af9cd9d802a0.jpg?v=1763371081&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36514082_a4843d41-0d1c-42ca-8c90-ccd6f48a8cc7.jpg?v=1763371081&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36574084_421685d2-e9ca-43f2-8fb9-d852f95acec3.jpg?v=1763371081&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/3_cbc3b99a-4411-40bd-9921-a73f1d9e9de8.gif?v=1763371081&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v2&quot; knitted Jersey brown</div>
+            <div>€82,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v2-knitted-jersey-khaki">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-18-1_da20008c-f26d-4603-b4c1-706513102302.jpg?v=1762342253&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-18-2_1bc13967-0564-4975-9be6-3a8d4fb5e2dc.jpg?v=1762342254&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-18-3.jpg?v=1762342267&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-18-4.jpg?v=1762342267&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36434078.jpg?v=1762781612&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36484080.jpg?v=1763389859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36514082.jpg?v=1763389859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-36574084.jpg?v=1763389859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/7.gif?v=1762781612&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v2&quot; knitted Jersey khaki</div>
+            <div>€82,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-layered-knitted-jersey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-23-1_copy.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-23-2_copy.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-23-4.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-23-6.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-23-3.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-10-13-23-5.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-35193454.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-35243456.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_Yakuza_-35273458.jpg?v=1761578951&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/urun009-1.gif?v=1761578951&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza&quot; Layered knitted Jersey</div>
+            <div>€94,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/koi-t-shirt-grey-striped">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-2-1.jpg?v=1756106083&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-2-2.jpg?v=1756106083&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-2-3.jpg?v=1756106084&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-2-4.jpg?v=1756106085&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_010925_Raw16264.jpg?v=1757153224&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_010925_Raw16267.jpg?v=1757153224&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;koi&quot; T Shirt grey striped</div>
+            <div>€48,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/koi-t-shirt-pink">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-1-2.jpg?v=1757152968&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-1-1.jpg?v=1757152968&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-1-3.jpg?v=1756105865&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-1-4.jpg?v=1756105865&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-1-5.jpg?v=1756105865&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_010925_Raw16163.jpg?v=1757152948&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_010925_Raw16169.jpg?v=1757152948&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;koi&quot; T Shirt pink</div>
+            <div>€48,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/koi-t-shirt-pink-striped">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-5-1.jpg?v=1755870897&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-5-2.jpg?v=1755870897&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-5-3.jpg?v=1755870898&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-08-08-5-4.jpg?v=1755870897&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_010925_Raw16239.jpg?v=1757153181&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_010925_Raw16242.jpg?v=1757153181&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;koi&quot; T Shirt pink striped</div>
+            <div>€48,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-crochet-zip-knit-anthracite">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-27-2_ea48b267-608a-48e1-82a0-48f0bfb1a23d.jpg?v=1750751689&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-27-1_a842de2a-f1a9-4b67-8df7-c5609979aa8e.jpg?v=1750751689&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-27-3.jpg?v=1750751689&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-27-5_0b5f9c86-6a60-48a4-aa00-509785d19c48.jpg?v=1750751689&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-27-4.jpg?v=1750751689&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0162.jpg?v=1750921819&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0165.jpg?v=1750921819&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0168.jpg?v=1750921819&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0169_copy.jpg?v=1750921821&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; crochet zip up anthracite</div>
+            <div>€98,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-crochet-zip-knit-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-26-2_62fc115f-3c3f-486c-99ff-bd971690ffa0.jpg?v=1750751653&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-26-1_2fe4b3ee-c7de-43ed-a384-bec86636d486.jpg?v=1750751653&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-26-3.jpg?v=1750751653&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-26-5_31a8ee79-1740-4e40-a467-3f4ed0b7025e.jpg?v=1750751653&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-26-4.jpg?v=1750751653&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0191.jpg?v=1750921858&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0182.jpg?v=1750921858&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0173.jpg?v=1750921858&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0177_copy.jpg?v=1750921858&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; crochet zip up brown</div>
+            <div>€98,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-longsleeve-knit-anthracite">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-4-1.jpg?v=1750749787&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-4-2_71916af9-b9ee-4787-b7ed-9a3538e55e85.jpg?v=1751355596&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-4-3.jpg?v=1751355596&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-4-4.jpg?v=1751355596&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0080.jpg?v=1751355596&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0081.jpg?v=1751355596&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0084.jpg?v=1751355596&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; longsleeve Knit anthracite</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-jersey-knit-creme">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-36-2.jpg?v=1750751382&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-36-1.jpg?v=1750751382&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-36-3.jpg?v=1750751373&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-36-4.jpg?v=1750751373&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-36-5.jpg?v=1750751373&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0021.jpg?v=1750921423&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0023.jpg?v=1750921422&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0035.jpg?v=1750921423&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; jersey Knit creme</div>
+            <div>€84,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-polo-knit-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-35-1.jpg?v=1750749732&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-35-2.jpg?v=1750749733&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-35-3.jpg?v=1750749735&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-35-4.jpg?v=1750749736&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0129.jpg?v=1750921655&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0131.jpg?v=1750921655&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0135.jpg?v=1750921654&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; polo Knit brown</div>
+            <div>€74,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-waffle-longsleeve-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-29-1.jpg?v=1750748902&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-29-2.jpg?v=1750748903&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-29-3.jpg?v=1750748903&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-29-4.jpg?v=1750748904&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0396_1.jpg?v=1751274187&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0397.jpg?v=1751274187&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0403.jpg?v=1751274187&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; waffle Longsleeve off white</div>
+            <div>€78,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-waffle-longsleeve-taupe">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-33-2_c81ecbe4-dcfb-4f47-a4f6-ceac4b328d00.jpg?v=1750838615&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-33-1_1aa5714b-04b3-40cd-bdf7-7a436c29d393.jpg?v=1750838615&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-33-3.jpg?v=1750838615&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-33-4.jpg?v=1750838615&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-33-5.jpg?v=1750838615&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0198.jpg?v=1750921884&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0202.jpg?v=1750921883&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0205.jpg?v=1750921884&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; waffle Longsleeve taupe</div>
+            <div>€78,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-waffle-t-shirt-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-31-2.jpg?v=1750748869&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-31-1.jpg?v=1750748869&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-31-3.jpg?v=1750748859&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-31-4.jpg?v=1750748860&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0304.jpg?v=1750922240&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0305.jpg?v=1750922240&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0312.jpg?v=1750922240&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; waffle T Shirt black</div>
+            <div>€64,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-waffle-t-shirt-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-32-1.jpg?v=1750748807&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-32-2.jpg?v=1750748809&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-32-3.jpg?v=1750748809&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-32-4.jpg?v=1750748810&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0059.jpg?v=1750921465&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0063.jpg?v=1750921464&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0068.jpg?v=1750921465&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; waffle T Shirt brown</div>
+            <div>€64,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-waffle-t-shirt-ecru">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-30-1.jpg?v=1750748747&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-30-2.jpg?v=1750748747&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-30-3.jpg?v=1750748759&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-30-4.jpg?v=1750748759&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0425.jpg?v=1750922685&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0428.jpg?v=1750922685&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0431.jpg?v=1750922685&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; waffle T Shirt ecru</div>
+            <div>€59,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-shirt-creme">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-16-1.jpg?v=1750749281&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-16-2.jpg?v=1750749301&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-16-3.jpg?v=1750749301&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-16-4.jpg?v=1750749301&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-16-5.jpg?v=1750749301&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0390.jpg?v=1750922563&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0391.jpg?v=1750922564&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0393.jpg?v=1750922564&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; Shirt creme</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-shirt-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-25-2.jpg?v=1750750593&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-25-1.jpg?v=1750750593&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-25-3.jpg?v=1750750593&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-25-4.jpg?v=1750750593&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-25-5.jpg?v=1750750578&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-25-6.jpg?v=1750750579&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0216_3fbd1a22-1e7d-442e-a7a4-b495d2fbaf8f.jpg?v=1751268659&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0218_686da8bf-28ba-401f-8139-6b4c9a457545.jpg?v=1751268659&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0220_27b0962b-f9f4-4825-b596-28f6c6e01e73.jpg?v=1751268660&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; Shirt brown</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-shirt-blue">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-17-2.jpg?v=1750749182&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-17-1.jpg?v=1750749182&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-17-3.jpg?v=1750749162&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-17-4.jpg?v=1750749164&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-17-5.jpg?v=1750749165&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-17-6.jpg?v=1750749165&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0338.jpg?v=1750922401&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0340.jpg?v=1750922402&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0342.jpg?v=1750922401&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; Shirt blue</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-zip-up-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-39-2.jpg?v=1750749099&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-39-1.jpg?v=1750749102&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-39-4.jpg?v=1750749115&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-39-3.jpg?v=1750749115&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-39-5.jpg?v=1750749103&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-39-6.jpg?v=1750749102&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0327.jpg?v=1750922356&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0330.jpg?v=1750922357&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0333.jpg?v=1750922357&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; Zip Up brown</div>
+            <div>€108,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-hoodie-purple">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-38-1.jpg?v=1750749063&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-38-2.jpg?v=1750749063&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-38-3.jpg?v=1750749063&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-38-5.jpg?v=1750749063&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-38-4.jpg?v=1750749063&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0265.jpg?v=1750922144&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0270.jpg?v=1750922143&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0275.jpg?v=1750922143&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; Hoodie purple</div>
+            <div>€94,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-t-shirt-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-14-2.jpg?v=1750748631&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-14-1.jpg?v=1750748631&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-14-3.jpg?v=1750748631&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-14-4.jpg?v=1750748631&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-14-5.jpg?v=1750748631&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0345.jpg?v=1750922445&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0348.jpg?v=1750922445&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0350.jpg?v=1750922437&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; T Shirt off white</div>
+            <div>€56,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-t-shirt-blue">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-12-1.jpg?v=1750748440&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-12-2.jpg?v=1750748441&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-12-3.jpg?v=1750748441&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-12-4.jpg?v=1750748443&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0289.jpg?v=1750922207&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0291.jpg?v=1750922206&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0297.jpg?v=1750922207&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; T Shirt blue</div>
+            <div>€54,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/aziza-t-shirt-black-02">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-7-1.jpg?v=1750750494&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-7-2.jpg?v=1750750495&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-7-3.jpg?v=1750750506&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-06-18-7-4.jpg?v=1750750506&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0092.jpg?v=1750921573&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0095.jpg?v=1750921573&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/e-com_schutze_0100.jpg?v=1750921561&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;aziza&quot; T Shirt black 02</div>
+            <div>€54,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/koi-fish-v2-zip-knit">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-11-1_24bb4211-e918-4003-a2ae-930afc78aa34.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-11-2_f592a837-6e62-4569-9732-e0bdbb196161.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-11-3.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-11-6.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-11-4.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-11-5.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/27_a2ebd1fe-02af-4136-9874-4f56de385f2d.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/28_d4c0b501-7fbd-4025-b4df-72797ad88fd3.jpg?v=1748848571&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/29_bd23b396-675c-4c1c-b3ca-1ff11e4b5cfd.jpg?v=1748848571&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;koi fish v2&quot; zip Knit</div>
+            <div>€124,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/blossom-v2-polo-zip-knit">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-8-2_5111d088-507a-4840-b3db-8c68cbb21fd1.jpg?v=1748586438&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-8-1_2cd5201d-e3a1-4850-a06a-f599cf6fe556.jpg?v=1748586438&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-8-3.jpg?v=1748586438&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-8-4.jpg?v=1748586438&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-21-8-5.jpg?v=1748586438&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/13_63855846-736e-4cf9-8b50-f438804d3d08.jpg?v=1748586438&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/14_685de159-5e46-47b4-95e2-9358de8c22f2.jpg?v=1748586438&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;blossom v2&quot; polo zip Knit</div>
+            <div>€124,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/on-air-blazer">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-1.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-2.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-3.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-6.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-4.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-5.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-7.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-05-05-3-8.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw18772590.jpg?v=1746523509&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw18750568.jpg?v=1746523509&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;on air&quot; Blazer</div>
+            <div>€189,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/on-air-tweed-zip-up">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-18-1.jpg?v=1745911350&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-18-2.jpg?v=1745911350&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-18-3.jpg?v=1745911350&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-18-4.jpg?v=1745911350&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-18-5.jpg?v=1745911350&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw18718536_184fe983-2559-4302-bad6-af67f67829f5.jpg?v=1746430008&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw18730548_e10ace7e-8dce-4e5f-99ab-e411b200671d.jpg?v=1746430008&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;on air&quot; tweed Zip Up</div>
+            <div>€119,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/on-air-zip-up-beige">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-17-1.jpg?v=1745911310&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-17-2.jpg?v=1745911310&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-17-3.jpg?v=1745911310&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-17-4.jpg?v=1745911310&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-17-5.jpg?v=1745911310&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw21399931_f3d0e792-16a1-4ece-baa9-784221095b1f.jpg?v=1746288475&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw21402934_bf2cb5ee-5f35-4cde-aa8a-ec88acdc49e7.jpg?v=1746288474&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;on air&quot; Zip Up beige</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/on-air-ecru-navy-striped-hoodie">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-15-1.jpg?v=1745911177&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-15-2.jpg?v=1745911177&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-15-3.jpg?v=1745911177&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-15-4.jpg?v=1745911177&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-15-5.jpg?v=1745911177&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw18367185_614a0f61-537b-4ad0-a46e-e2aedb64ebc3.jpg?v=1746288226&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw18362180_copy_71a365e0-2e7a-41a8-a372-d930011dd1bf.jpg?v=1746288228&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;on air&quot; ecru-navy striped Hoodie</div>
+            <div>€104,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/on-air-pink-purple-striped-hoodie">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-14-1.jpg?v=1745911111&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-14-2.jpg?v=1746000280&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-14-3.jpg?v=1746000282&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-14-4.jpg?v=1746000282&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-14-5.jpg?v=1746000282&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw1824664_bda51c9e-5384-4b84-804f-e4f0a2dbce6a.jpg?v=1746288122&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw1825169_c11e4224-00b4-48e6-84f7-60d1dec09358.jpg?v=1746288123&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;on air&quot; pink-purple striped Hoodie</div>
+            <div>€104,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/on-air-polo-knit-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-10-1_db893813-696d-4b18-b5b3-ec7ea33afd97.jpg?v=1746287041&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-10-2_5819fcc5-ef7f-441c-bf3c-ecaa489be2a5.jpg?v=1746287041&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-10-3.jpg?v=1746287041&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-10-4.jpg?v=1746287041&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-04-23-10-5.jpg?v=1746287041&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw21413945_e5f72a86-a85a-4994-bc0f-a1dee449ac03.jpg?v=1746288537&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_180425_Raw21417949_63001e31-eb55-4fa0-a173-28eac6e337dd.jpg?v=1746288537&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;on air&quot; Polo knit off white</div>
+            <div>€74,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/gallery-striped-longsleeve-shirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-26-29-1_f0c37301-798e-4980-8cb1-ae7828f2497f.jpg?v=1741585681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-26-29-2_e6e20efb-e12c-40a7-80e1-8be985a73eec.jpg?v=1741585681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-26-29-3_76e4d06a-3485-4f89-8580-9fe8ae5e4d6d.jpg?v=1741585681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-26-29-5_fb613b06-d049-4b83-8ea1-ca7ff8b5aae6.jpg?v=1741585681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-26-29-4_c902065a-ecd5-4dcd-98a4-48e844ca0afb.jpg?v=1741585681&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-26-29-6_c3d823d8-33c2-4758-b10b-070e1051ad2b.jpg?v=1741585681&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;gallery&quot; striped Shirt</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/venus-longsleeve-shirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-12-3-2_dc41c271-de6a-4481-9f86-81a6def88ae7.jpg?v=1740031967&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-12-3-1_81542ccf-5928-4db0-9aae-cc3b464edd93.jpg?v=1740031967&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-12-3-6_b0a98737-9c9d-4ad4-836e-98f6b7f8ee25.jpg?v=1740031967&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-12-3-7_ff501ef0-a183-4051-a289-bb9f3f004afb.jpg?v=1740031967&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-12-3-3_21ce37f4-4ede-4d13-bed8-c87d04400426.jpg?v=1740031967&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-12-3-4_d8d1abdc-7d8d-41f7-a0cd-b2602603e4cc.jpg?v=1740031967&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2025-02-12-3-5_7dba48e7-4813-4e9f-aef9-08f87d966bdf.jpg?v=1740031967&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;venus&quot; Longsleeve shirt</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/echo-knit-grey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-5-2.jpg?v=1734430594&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-5-1.jpg?v=1734430594&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-5-4.jpg?v=1734430594&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-5-3_copy.jpg?v=1735134755&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;echo&quot; Knit grey</div>
+            <div>€114,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/bouqet-knit-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-3-2.jpg?v=1734430590&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-3-1_copy.jpg?v=1735135014&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-3-4.jpg?v=1735135014&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-3-3_copy.jpg?v=1735135014&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;bouqet&quot; Knit black</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/bouqet-knit-grey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-2-2_copy.jpg?v=1735134879&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-2-1_copy.jpg?v=1735134879&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-2-4_copy.jpg?v=1735134879&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_12_09-2-3_copy.jpg?v=1735134879&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;bouqet&quot; Knit grey</div>
+            <div>€114,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/awakening-v2-t-shirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-10-17-1-2_062d5162-2b08-4c14-a3cd-9f8d054c139f.jpg?v=1730280363&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-10-17-1-1.jpg?v=1730274062&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-10-17-1-4_b79416f9-6062-4316-90eb-c8deeea13f34.jpg?v=1730280365&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-10-17-1-3.jpg?v=1730274061&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;awakening v2&quot; T Shirt</div>
+            <div>€64,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/jazz-v2-t-shirt-beige">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-27-1-2.jpg?v=1729264505&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-27-1-1.jpg?v=1729264511&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-27-1-3.jpg?v=1729264514&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-27-1-4.jpg?v=1729264519&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;jazz v2&quot; T Shirt beige</div>
+            <div>€49,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/mosaic-t-shirt-khaki">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-14-3-1_dea16a6c-b369-4b12-a912-fcfbb64c59c8.jpg?v=1725451710&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-14-3-2_4d3f9361-17c8-4885-b101-8e2a9a731823.jpg?v=1725451711&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-14-3-4_292440c2-1007-4004-8998-2f2a137b136e.jpg?v=1725451711&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-08-14-3-3_5296cf40-009b-4dca-8213-d4861176c699.jpg?v=1725451711&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;mosaic&quot; T Shirt khaki</div>
+            <div>€49,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-zip-up-pink">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_1.jpg?v=1720623047&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_2.jpg?v=1720623047&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_8.jpg?v=1720623047&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_7.jpg?v=1720623046&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_6.jpg?v=1720623047&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_5.jpg?v=1720623047&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_4.jpg?v=1720623047&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_11_3.jpg?v=1720623047&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus&quot; Zip Up pink</div>
+            <div>€114,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-t-shirt-light-green">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_6_2.jpg?v=1720622818&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_6_1.jpg?v=1720622818&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_6_4.jpg?v=1720622818&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_6_3.jpg?v=1720622818&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus&quot; T shirt sage green</div>
+            <div>€68,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-t-shirt-oil-washed-anthracite-grey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_8_2.jpg?v=1720622753&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_8_1_1.jpg?v=1720622753&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_8_4.jpg?v=1720622753&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_8_5.jpg?v=1720622753&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_8_3.jpg?v=1720622752&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus&quot; T shirt oil washed light grey</div>
+            <div>€64,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-longsleeve-knit-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_16_1.jpg?v=1720623192&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_16_2.jpg?v=1720623192&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_16_3.jpg?v=1720623192&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_16_4.jpg?v=1720623192&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_16_5.jpg?v=1720623192&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-_07_04_16_6.jpg?v=1720623193&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus&quot; longsleeve knit anthracite</div>
+            <div>€98,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sashiko-hoodie-grey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_4-1_4206971c-d7f4-4e0a-875a-0d71c109b856.jpg?v=1717842100&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_4-2.jpg?v=1717842106&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_4-4.jpg?v=1717842106&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_4-5.jpg?v=1717842106&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_4-3.jpg?v=1717842106&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sashiko&quot; Hoodie grey</div>
+            <div>€94,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sashiko-hoodie-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_3-3.jpg?v=1717842171&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_3-2.jpg?v=1717842171&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_3-1_01fad9a3-b14c-496e-bfea-7894c29988b6.jpg?v=1717842148&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_3-4.jpg?v=1717842165&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_3-5.jpg?v=1717842165&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_3-6.jpg?v=1717842165&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_3-7.jpg?v=1717842165&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sashiko&quot; Hoodie black</div>
+            <div>€92,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sashiko-t-shirt-navy">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_7-1.jpg?v=1717677116&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_7-2.jpg?v=1717677115&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_7-3.jpg?v=1717677115&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_7-4.jpg?v=1717677116&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_7-5.jpg?v=1717677116&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_7-6.jpg?v=1717677116&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024_05_27_7-7.jpg?v=1717677116&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sashiko&quot; T Shirt navy</div>
+            <div>€64,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-2012-crewneck-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-5_2.jpg?v=1715766582&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-5_1.jpg?v=1715766582&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-5_6.jpg?v=1715694593&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-5_4.jpg?v=1715694593&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-5_3.jpg?v=1715694593&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-5_5.jpg?v=1715694592&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;awakening&quot; Crewneck black 02</div>
+            <div>€109,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-3048u-hoodie-navy">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-11_2.jpg?v=1715695015&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-11_1.jpg?v=1715695015&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-11_5.jpg?v=1715695015&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-11_3.jpg?v=1715695015&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-11_4.jpg?v=1715695015&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;awakening&quot; Hoodie navy</div>
+            <div>€119,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-2012u-crewneck-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-6_2.jpg?v=1715765400&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-6_1.jpg?v=1715765400&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-6_3.jpg?v=1715694453&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-6_4.jpg?v=1715694452&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-05-02-6_5.jpg?v=1715694453&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;awakening&quot; Crewneck black 01</div>
+            <div>€104,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yasmin-v3-t-shirt-creme">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-04-16-1_1.jpg?v=1713699323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-04-16-1_2.jpg?v=1713699324&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-04-16-1_3.jpg?v=1713699324&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-04-16-1_4.jpg?v=1713699324&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-04-16-1_5.jpg?v=1713699323&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yasmin v3&quot; T Shirt off white</div>
+            <div>€54,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/titanic-hoodie-denim">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-02-01-1_1-2.png?v=1707892733&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-02-01-1_2.1.png?v=1707892733&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-02-01-1_4.jpg?v=1707892733&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2024-02-01-1_3.jpg?v=1707892733&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;titanic&quot; Hoodie denim</div>
+            <div>€104,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-1027u-t-shirt-antrhacite">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-30-4_1.jpg?v=1701786470&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-30-4_2.jpg?v=1701786470&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-30-4_4.jpg?v=1701786470&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-30-4_3.jpg?v=1701786470&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;umbrella&quot; T-Shirt anthracite</div>
+            <div>€44,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-3028u-hoodie-1">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-3_1.jpg?v=1700924949&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-3_2.jpg?v=1700924949&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-3_3.jpg?v=1700924949&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;riyal&quot; Hoodie pink</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-3026u-hoodie">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-5_1.jpg?v=1700923582&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-5_2.jpg?v=1700923582&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-5_3.jpg?v=1700923582&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;won&quot; Hoodie black</div>
+            <div>€88,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-1030u-t-shirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-10_1.jpg?v=1700737810&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-10_2.jpg?v=1700737811&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-10_3.jpg?v=1700737811&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-21-10_4.jpg?v=1700737811&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;won&quot; T-Shirt black</div>
+            <div>€44,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-1025u-origami-long-sleeve">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-17-5_1.jpg?v=1700398338&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-17-5_2.jpg?v=1700398338&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-17-5_6.jpg?v=1700398338&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-17-5_5.jpg?v=1700398338&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-17-5_4.jpg?v=1700398338&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-17-5_3.jpg?v=1700398338&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;origami&quot; Long sleeve</div>
+            <div>€72,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/dse-3015u-origami-hoodie-printed-camo">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-14-3_1.jpg?v=1700221204&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-14-3_2.jpg?v=1700221204&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-14-3_3.jpg?v=1700221204&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-14-3_4.jpg?v=1700221205&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2023-11-14-3_5.jpg?v=1700221204&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;origami&quot; Hoodie printed camo</div>
+            <div>€88,00</div>
+            <div class="size">size: xxlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/kids-t-shirt-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_7_1.jpg?v=1674321552&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_7_2.jpg?v=1674321551&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_7_3.jpg?v=1674321553&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;graffiti 02&quot; T-Shirt black</div>
+            <div>€42,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/kids-hoodie-beige">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_4_1.jpg?v=1674321458&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_4_2.jpg?v=1674321459&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_4_3.jpg?v=1674321459&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_4_4.jpg?v=1674321457&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2023_01_16_4_5.jpg?v=1674321458&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;graffiti&quot; Hoodie beige</div>
+            <div>€84,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/ed-schutze-cropped-womens-t-shirt">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2022-10-11_13_1.jpg?v=1666865979&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2022-10-11_13_2.jpg?v=1666865979&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/products/2022-10-11_13_3.jpg?v=1666865980&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;ed schutze&quot; cropped womens T-Shirt</div>
+            <div>€44,00</div>
+            <div class="size">size: xlarge</div>
+          </div>
+        </a>
+        
+        </div>
+
+        <h2 id="pants">pants:</h2>
+        <div class="grid">
+          
+        <a class="card" href="https://derschutze.com/products/wanted-sweatpants-grey">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-14-1-1-1.webp?v=1795071793&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-14-1-2-1.webp?v=1795071793&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-14-1-6.webp?v=1795071794&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-14-1-5.webp?v=1795071794&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-14-1-4.webp?v=1795071794&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-11-14-1-3.webp?v=1795071794&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2563copy.webp?v=1794998604&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/tracksuits.webp?v=1794998604&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2576copy_30295574-99f5-4c98-ae85-8d209a270950.webp?v=1794998604&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/backtracksuitscopy2.webp?v=1794998604&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/backtscopy.webp?v=1794998604&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;wanted&quot; Sweatpants grey</div>
+            <div>€128,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-sweatpants-black">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-1-2-1.webp?v=1793352265&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-1-1-2.webp?v=1793352265&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-1-5.webp?v=1793352267&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-1-4.webp?v=1793352266&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-1-3.webp?v=1793352266&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/new2.webp?v=1793343231&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2041.webp?v=1793188667&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2129copy.webp?v=1793188667&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Sweatpants black</div>
+            <div>€98,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-sweatpants-navy">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-5-1-1.webp?v=1793352322&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-5-2-1.webp?v=1793352322&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-5-3.webp?v=1793352323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-5-4.webp?v=1793352323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-5-5.webp?v=1793352323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-5-6.webp?v=1793352322&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1709.webp?v=1793188603&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1697.webp?v=1793188603&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1653copy.webp?v=1793188602&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1822copy.webp?v=1793188603&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Sweatpants navy</div>
+            <div>€114,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-sweatpants-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group3_2abc9f1c-3229-4386-9df1-11a2942b8520.webp?v=1793352563&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Group4_062178df-bbd4-43f8-9e61-3d91a58ff4aa.webp?v=1793352563&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-4-3.webp?v=1793352563&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-4-4.webp?v=1793352564&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-4-5.webp?v=1793352563&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-4-6.webp?v=1793352564&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0744.webp?v=1793343008&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/new7.webp?v=1793343009&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0801copy.webp?v=1793343009&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Sweatpants off white</div>
+            <div>€114,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/sketchbook-sweatpants-grey-melange">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-2-2-1.webp?v=1793352610&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-2-1-1.webp?v=1793352610&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-2-3.webp?v=1793352610&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-2-6.webp?v=1793352611&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-2-4.webp?v=1793352611&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-2-5.webp?v=1793352610&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0216.webp?v=1793188455&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_0127copy3.webp?v=1793188455&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_1075.webp?v=1793188455&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;sketchbook&quot; Sweatpants grey melange</div>
+            <div>€98,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/lotus-sweatpants-chalk">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-3-2-1.webp?v=1793352778&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-3-1-1.webp?v=1793352777&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-3-3.webp?v=1793352778&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-3-6.webp?v=1793352778&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-3-5.webp?v=1793352778&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-3-7.webp?v=1793352778&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-3-4.webp?v=1793352778&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2666copy.webp?v=1793188123&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2569.webp?v=1793188123&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2449copy.webp?v=1793188123&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2576copy.webp?v=1793188123&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;lotus&quot; Sweatpants chalk</div>
+            <div>€114,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/blossom-sweatpants-pink-wmns">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-2-2-1.webp?v=1793352873&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-2-1-1.webp?v=1793352873&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-2-3.webp?v=1793352874&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-22-2-5.webp?v=1793352874&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2917.webp?v=1793188035&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_2895copy.webp?v=1793188035&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;blossom&quot; Sweatpants pink WMNS</div>
+            <div>€98,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/blossom-sweatpants-grey-melange-wmns">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-1-2-1.webp?v=1793352904&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-1-1-1.webp?v=1793352904&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-1-3.webp?v=1793352904&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-10-27-1-5.webp?v=1793352904&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_3165.webp?v=1793187989&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_3045.webp?v=1793187988&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_3093.webp?v=1793187988&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;blossom&quot; Sweatpants grey melange WMNS</div>
+            <div>€98,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v3-sweatpants-brown">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-3-2-1.jpg?v=1769430062&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-3-1-1.jpg?v=1769430062&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-3-3.jpg?v=1769430062&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-3-8.jpg?v=1769430062&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-3-5.jpg?v=1769430062&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-3-6.jpg?v=1769430062&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445220016_9466bbea-b1c7-4b99-81cf-f447dd574a29.jpg?v=1771081173&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445280018_943c866a-5bee-459f-9ca4-68e176ab372a.jpg?v=1771081173&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445000053_86e2431d-8b65-4af1-8c6c-062c7b8f74a3.jpg?v=1771081173&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445120014_9e63b60f-21bb-4ddf-aa21-86a9257d4a6a.jpg?v=1771081173&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/1_391f06e9-1992-4e2e-ba42-630c34659517.gif?v=1769430062&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v3&quot; Sweatpants brown</div>
+            <div>€114,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v3-sweatpants-purple">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-1-2-1_7df27acb-f833-40f6-b250-1f1ebba7eb04.jpg?v=1769432843&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-1-1-1_24a2a308-6096-4223-ae4c-c82ef9f2b6c2.jpg?v=1769432843&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-1-3.jpg?v=1769432843&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-1-5.jpg?v=1769432843&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-1-6.jpg?v=1769432843&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-1-9.jpg?v=1769432843&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw446140048_2a06fd58-94e1-4c17-803b-ffa6f60a8d2d.jpg?v=1771081211&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw446060046_35968c98-d0ca-4ae7-baf0-94edf49c0d6d.jpg?v=1771081211&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw446040044_abe819df-2ecf-472c-b228-1c2142c34a28.jpg?v=1771081211&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw446280050_3f165f1a-86a6-4d88-b69f-4ab7e2873351.jpg?v=1771081211&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/5_7b7f3d73-a830-4951-a3cf-d4d1776fcb3e.gif?v=1769432843&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v3&quot; Sweatpants purple</div>
+            <div>€104,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v3-sweatpants-black-02">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-5-1-1.jpg?v=1769430323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-5-2-1.jpg?v=1769430323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-5-3.jpg?v=1769430323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-5-4.jpg?v=1769430323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-5-5.jpg?v=1769430323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-5-6.jpg?v=1769430323&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445880040_c388ab33-ef58-4824-8e84-c811efbc2f19.jpg?v=1771081303&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445830038_eea88e81-2c80-4e30-8f78-5dfa9550f945.jpg?v=1771081303&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445790036_ef9e3720-5f57-4a51-a0f2-6ae88b437d83.jpg?v=1771081303&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445930042_abf059b2-30f3-464f-b916-6965ca71b33b.jpg?v=1771081228&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/4_cbe4ac22-cae1-40e0-9f9a-fc70787731c3.gif?v=1769430323&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v3&quot; Sweatpants black 02</div>
+            <div>€104,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        <a class="card" href="https://derschutze.com/products/yakuza-v3-sweatpants-off-white">
+          <div class="photo"><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-4-1-1.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-4-2-1.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-4-3.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-4-4.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-4-8.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-4-5.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2026-01-15-4-9.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445400020_dfe57e74-abed-487b-a24e-b48f5a5afb95.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445550056_400e96ec-f0b3-49e9-91b6-d923636bc08f.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445480024_8cf5dd18-d2ac-4012-b086-03d8a223d7b5.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/Derschutze_21.01.26_Raw445440058_ff910593-3b0b-41c7-bd33-d07bd3cd09f6.jpg?v=1769429233&width=500" loading="lazy" alt=""><img src="https://cdn.shopify.com/s/files/1/0520/8843/8949/files/2_05e8ca5a-2000-4b8b-af89-7ae614564c80.gif?v=1769429233&width=500" loading="lazy" alt=""></div>
+          <div class="info">
+            <div>&quot;yakuza v3&quot; Sweatpants off white</div>
+            <div>€104,00</div>
+            <div class="size">size: large</div>
+          </div>
+        </a>
+        
+        </div>
+      </div>
+
+      <footer>
+        <nav class="links">
+          <a href="#tops">tops</a>
+          <a href="#pants">pants</a>
+          <a href="https://derschutze.com/collections/new">shop</a>
+          <a href="https://derschutze.com/cart">cart</a>
+        </nav>
+        <p class="note">only in-stock items in my sizes · data from derschutze.com</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
